@@ -1,0 +1,12 @@
+# .github/metadata.yaml
+description: "Swift implementation of W3C Content Security Policy Level 3: policies, directives, source expressions and hash sources."
+topics:
+  - standards
+  - w3c
+  - csp
+  - content-security-policy
+  - security
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: standards
