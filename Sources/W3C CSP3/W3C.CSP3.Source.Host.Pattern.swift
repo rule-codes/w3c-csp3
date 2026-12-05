@@ -1,5 +1,5 @@
-public import RFC_3986
-import RFC_791
+public import IETF_RFC_3986
+import IETF_RFC_791
 
 extension W3C.CSP3.Source.Host {
     /// The host part of a host source: `"*" / [ "*." ] 1*host-char *( "." 1*host-char ) [ "." ]`.

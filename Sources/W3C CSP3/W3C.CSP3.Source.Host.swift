@@ -1,4 +1,4 @@
-public import RFC_3986
+public import IETF_RFC_3986
 
 extension W3C.CSP3.Source {
     /// A host source: `[ scheme-part "://" ] host-part [ ":" port-part ] [ path-part ]`.
