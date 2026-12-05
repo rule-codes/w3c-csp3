@@ -30,7 +30,7 @@ let package = Package(
                 .product(name: "FIPS 180-4", package: "fips-180-4"),
                 .product(name: "RFC 791", package: "ietf-rfc-791"),
                 .product(name: "RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "RFC 4648", package: "ietf-rfc-4648"),
+                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "Byte", package: "byte"),
             ]
         ),

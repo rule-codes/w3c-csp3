@@ -1,5 +1,5 @@
 import FIPS_180_4
-import RFC_4648
+import IETF_RFC_4648
 
 extension W3C.CSP3.Source {
     /// A hash source: `'` hash-algorithm `-` base64-value `'`.
