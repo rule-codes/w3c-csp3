@@ -1,5 +1,4 @@
 extension W3C.CSP3.Source.Host {
-    /// A port part: a number, or `*` for any port.
     public enum Port: Sendable, Hashable {
         case number(UInt16)
         case any

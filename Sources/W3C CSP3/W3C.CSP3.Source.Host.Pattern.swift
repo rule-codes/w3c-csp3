@@ -2,19 +2,10 @@ public import IETF_RFC_3986
 import IETF_RFC_791
 
 extension W3C.CSP3.Source.Host {
-    /// The host part of a host source: `"*" / [ "*." ] 1*host-char *( "." 1*host-char ) [ "." ]`.
-    ///
-    /// The host is an RFC 3986 host that the CSP grammar allows: an IPv4 address, or a registered name of labels of
-    /// ASCII letters, digits and `-`, separated by `.` and optionally ending in `.`. IPv6 addresses and names with
-    /// other characters are refused.
     public struct Pattern: Sendable, Hashable {
-        /// The host, or `nil` for `*`, which matches any host.
         public let host: IETF.RFC.`3986`.URI.Host?
-        /// What the pattern matches: the host itself, or every subdomain of it (`*.` and the host).
         public let match: Match
 
-        /// The pattern for `host`, or for every subdomain of `host`. Throws `invalidHost` when the CSP grammar does
-        /// not allow the host, or `ipv6Host` for an IPv6 address.
         public init(
             _ host: IETF.RFC.`3986`.URI.Host,
             match: Match = .host
@@ -34,10 +25,8 @@ extension W3C.CSP3.Source.Host {
 }
 
 extension W3C.CSP3.Source.Host.Pattern {
-    /// `*`: any host.
     public static let any = Self(any: ())
 
-    /// The host part `text` spells: `*`, a host, or `*.` and a host. Registered names are kept in lowercase.
     public init(parsing text: some StringProtocol) throws(W3C.CSP3.Source.Error) {
         let text = String(text)
         if text == "*" {
@@ -56,7 +45,6 @@ extension W3C.CSP3.Source.Host.Pattern {
         try self.init(host, match: wildcard ? .subdomains : .host)
     }
 
-    /// The host part as it is written in a host source.
     public var serialized: String {
         guard let host else { return "*" }
         return switch match {
@@ -65,12 +53,10 @@ extension W3C.CSP3.Source.Host.Pattern {
         }
     }
 
-    /// The text of an IPv4 address or a registered name. No pattern holds an IPv6 address.
     static func text(of host: IETF.RFC.`3986`.URI.Host) -> String {
         host.ipv4Address?.description ?? host.registeredNameValue ?? ""
     }
 
-    /// `1*host-char *( "." 1*host-char ) [ "." ]`
     static func isHostName(_ text: String) -> Bool {
         var labels = text.split(separator: ".", omittingEmptySubsequences: false)
         if labels.count > 1, labels.last?.isEmpty == true { labels.removeLast() }

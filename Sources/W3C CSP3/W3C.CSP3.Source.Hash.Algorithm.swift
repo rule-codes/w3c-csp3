@@ -1,7 +1,6 @@
 public import FIPS_180_4
 
 extension W3C.CSP3.Source.Hash {
-    /// The hash algorithms of `hash-algorithm`.
     public enum Algorithm: Sendable, Hashable, CaseIterable {
         case sha256
         case sha384
@@ -10,7 +9,6 @@ extension W3C.CSP3.Source.Hash {
 }
 
 extension W3C.CSP3.Source.Hash.Algorithm {
-    /// The name as it is written in a hash source, such as `sha256`.
     public var name: String {
         switch self {
         case .sha256: "sha256"
@@ -19,7 +17,6 @@ extension W3C.CSP3.Source.Hash.Algorithm {
         }
     }
 
-    /// The algorithm with this name, which must already be in lowercase, or `nil`.
     public init?(name: String) {
         guard let algorithm = Self.allCases.first(where: { $0.name == name }) else { return nil }
         self = algorithm

@@ -1,15 +1,8 @@
 extension W3C.CSP3 {
-    /// A directive: a name and a list of value tokens.
-    ///
-    /// The value is a list of tokens, as the specification models it. A token holds visible ASCII characters other
-    /// than `;` and `,`. For a directive whose value is a source list, ``sources`` reads the tokens as source
-    /// expressions.
     public struct Directive: Sendable, Hashable {
         public let name: Name
         public let value: [String]
 
-        /// A directive with the value tokens given. Throws when a token is empty or holds a character that
-        /// `directive-value` does not allow: whitespace, `;`, `,` or anything outside visible ASCII.
         public init(_ name: Name, _ value: [String]) throws(Error) {
             for token in value {
                 guard !token.isEmpty, token.utf8.allSatisfy(Grammar.isValueCharacter) else {
@@ -19,7 +12,6 @@ extension W3C.CSP3 {
             self.init(unchecked: name, value)
         }
 
-        /// A directive whose value is the source list given. An empty list is serialized as `'none'`.
         public init(_ name: Name, sources: [Source]) {
             self.init(unchecked: name, sources.isEmpty ? [Source.none.serialized] : sources.map(\.serialized))
         }
@@ -32,7 +24,6 @@ extension W3C.CSP3 {
 }
 
 extension W3C.CSP3.Directive {
-    /// The value tokens that are source expressions, read in order. Tokens that are not are left out.
     public var sources: [W3C.CSP3.Source] {
         value.compactMap { token in
             do throws(W3C.CSP3.Source.Error) {
@@ -43,7 +34,6 @@ extension W3C.CSP3.Directive {
         }
     }
 
-    /// The directive as it is written in a policy: the name, then each value token after a space.
     public var serialized: String {
         ([name.description] + value).joined(separator: " ")
     }
@@ -76,6 +66,5 @@ extension W3C.CSP3.Directive {
     public static func baseURI(_ sources: W3C.CSP3.Source...) -> Self { .init(.baseURI, sources: sources) }
     public static func formAction(_ sources: W3C.CSP3.Source...) -> Self { .init(.formAction, sources: sources) }
 
-    /// `upgrade-insecure-requests`, from Upgrade Insecure Requests. It has no value.
     public static let upgradeInsecureRequests = Self(unchecked: .upgradeInsecureRequests, [])
 }

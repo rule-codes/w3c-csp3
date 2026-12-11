@@ -9,7 +9,6 @@ extension `W3C.CSP3.Policy Tests` {
         @Suite struct `Edge Case` {}
     }
 
-    /// A policy that covers every directive the package names a constructor for.
     static func typical() throws(W3C.CSP3.Source.Error) -> W3C.CSP3.Policy {
         W3C.CSP3.Policy(
             .defaultSrc(.`self`),

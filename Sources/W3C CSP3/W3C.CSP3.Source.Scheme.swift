@@ -1,9 +1,7 @@
 extension W3C.CSP3.Source {
-    /// A URL scheme, `ALPHA *( ALPHA / DIGIT / "+" / "-" / "." )`, kept in ASCII lowercase.
     public struct Scheme: Sendable, Hashable {
         public let name: String
 
-        /// The scheme `name` spells, without the colon.
         public init(_ name: String) throws(W3C.CSP3.Source.Error) {
             let units = Array(name.utf8)
             guard let first = units.first, W3C.CSP3.Grammar.isAlpha(first),
@@ -31,6 +29,5 @@ extension W3C.CSP3.Source.Scheme {
 }
 
 extension W3C.CSP3.Source.Scheme {
-    /// The scheme source: the name and a colon, such as `https:`.
     public var serialized: String { "\(name):" }
 }

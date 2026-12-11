@@ -9,9 +9,6 @@ extension `W3C.CSP3.Source.Hash Tests` {
     }
 }
 
-/// The expected values were computed outside Swift, with
-/// `printf '%s' "alert('Hello, world.');" | openssl dgst -sha256 -binary | base64` and its SHA-384 and SHA-512
-/// variants.
 extension `W3C.CSP3.Source.Hash Tests`.Test.Unit {
 
     static let script = "alert('Hello, world.');"

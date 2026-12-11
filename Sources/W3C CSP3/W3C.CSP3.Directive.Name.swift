@@ -1,10 +1,7 @@
 extension W3C.CSP3.Directive {
-    /// A directive name: `1*( ALPHA / DIGIT / "-" )`, kept in ASCII lowercase.
     public struct Name: Sendable, Hashable, RawRepresentable {
         public let rawValue: String
 
-        /// The name `rawValue` spells, in lowercase, or `nil` when it is empty or holds a character other than an
-        /// ASCII letter, digit or `-`.
         public init?(rawValue: String) {
             guard !rawValue.isEmpty,
                 rawValue.utf8.allSatisfy({

@@ -1,15 +1,9 @@
 extension W3C.CSP3 {
-    /// A source expression, one item of a source list.
     public enum Source: Sendable, Hashable {
-        /// A keyword such as `'self'` or `'unsafe-inline'`.
         case keyword(Keyword)
-        /// A scheme source such as `https:`.
         case scheme(Scheme)
-        /// A host source such as `https://*.example.com:443/path`.
         case host(Host)
-        /// A nonce source such as `'nonce-abc123'`.
         case nonce(Nonce)
-        /// A hash source such as `'sha256-…'`.
         case hash(Hash)
     }
 }
@@ -31,34 +25,28 @@ extension W3C.CSP3.Source {
     public static let unsafeWebtransportHashes: Self = .keyword(.unsafeWebtransportHashes)
     public static let inlineSpeculationRules: Self = .keyword(.inlineSpeculationRules)
 
-    /// The scheme source for `scheme`, such as `https:`.
     public static func scheme(_ scheme: String) throws(Error) -> Self {
         .scheme(try Scheme(scheme))
     }
 
-    /// The host source `text` spells, such as `*.example.com` or `https://example.com:8443/path`.
     public static func host(_ text: String) throws(Error) -> Self {
         .host(try Host(parsing: text))
     }
 
-    /// The nonce source for a base64 value.
     public static func nonce(_ value: String) throws(Error) -> Self {
         .nonce(try Nonce(value))
     }
 
-    /// The hash source for the digest of `content`'s UTF-8 bytes.
     public static func hash(_ algorithm: Hash.Algorithm, of content: String) -> Self {
         .hash(Hash(algorithm, of: content))
     }
 
-    /// The hash source for the digest of `bytes`.
     public static func hash(_ algorithm: Hash.Algorithm, of bytes: [Byte]) -> Self {
         .hash(Hash(algorithm, of: bytes))
     }
 }
 
 extension W3C.CSP3.Source {
-    /// The source expression as it is written in a source list.
     public var serialized: String {
         switch self {
         case .keyword(let keyword): keyword.serialized
@@ -69,7 +57,6 @@ extension W3C.CSP3.Source {
         }
     }
 
-    /// Parses one source expression. Keywords, `'nonce-` and hash algorithms match in any letter case.
     public init(parsing text: some StringProtocol) throws(Error) {
         let text = String(text)
         guard !text.isEmpty else { throw .empty }

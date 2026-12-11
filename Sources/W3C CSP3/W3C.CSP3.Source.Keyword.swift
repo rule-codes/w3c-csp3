@@ -1,5 +1,4 @@
 extension W3C.CSP3.Source {
-    /// The `keyword-source` values of CSP Level 3, `'none'`, and `'inline-speculation-rules'` from HTML.
     public enum Keyword: String, Sendable, Hashable, CaseIterable {
         case none = "none"
         case `self` = "self"
@@ -20,10 +19,8 @@ extension W3C.CSP3.Source {
 }
 
 extension W3C.CSP3.Source.Keyword {
-    /// The keyword in single quotes, such as `'self'`.
     public var serialized: String { "'\(rawValue)'" }
 
-    /// The keyword `text` spells with its quotes, in any letter case, or `nil`.
     public init?(parsing text: some StringProtocol) {
         let units = Array(text.utf8)
         guard units.count >= 2, units.first == 0x27, units.last == 0x27 else { return nil }

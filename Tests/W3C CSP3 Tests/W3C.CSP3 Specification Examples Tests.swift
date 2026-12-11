@@ -1,7 +1,6 @@
 import Testing
 import W3C_CSP3
 
-/// Examples from https://www.w3.org/TR/CSP3/, as header field values with the field name removed.
 enum `W3C.CSP3 Specification Examples Tests` {}
 
 extension `W3C.CSP3 Specification Examples Tests` {
@@ -12,8 +11,6 @@ extension `W3C.CSP3 Specification Examples Tests` {
 
 extension `W3C.CSP3 Specification Examples Tests`.Test.Unit {
 
-    /// Policies that are already in canonical form: parsing and serializing gives the same text, and every value
-    /// token is a source expression.
     @Test(arguments: [
         "script-src https://cdn.example.com/scripts/; object-src 'none'",
         "child-src https://example.com/",

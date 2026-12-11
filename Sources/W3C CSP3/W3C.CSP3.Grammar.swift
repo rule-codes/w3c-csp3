@@ -1,10 +1,8 @@
 extension W3C.CSP3 {
-    /// ASCII character classes the CSP grammar uses.
     enum Grammar {}
 }
 
 extension W3C.CSP3.Grammar {
-    /// ASCII whitespace as the Infra standard defines it: tab, line feed, form feed, carriage return and space.
     static func isWhitespace(_ unit: UInt8) -> Bool {
         unit == 0x09 || unit == 0x0A || unit == 0x0C || unit == 0x0D || unit == 0x20
     }
@@ -29,12 +27,10 @@ extension W3C.CSP3.Grammar {
         String(decoding: text.utf8.map(lowercased), as: UTF8.self)
     }
 
-    /// `directive-value` characters: visible ASCII except `;` and `,`.
     static func isValueCharacter(_ unit: UInt8) -> Bool {
         unit >= 0x21 && unit <= 0x7E && unit != 0x3B && unit != 0x2C
     }
 
-    /// Splits on runs of ASCII whitespace and drops empty pieces.
     static func splitOnWhitespace(_ text: some StringProtocol) -> [Substring] {
         Substring(text).utf8.split(whereSeparator: isWhitespace).map { Substring($0) }
     }
@@ -50,7 +46,6 @@ extension W3C.CSP3.Grammar {
         text.utf8.allSatisfy { $0 < 0x80 }
     }
 
-    /// `base64-value = 1*( ALPHA / DIGIT / "+" / "/" / "-" / "_" )*2( "=" )`
     static func isBase64Value(_ text: some StringProtocol) -> Bool {
         let units = Array(text.utf8)
         var end = units.count
