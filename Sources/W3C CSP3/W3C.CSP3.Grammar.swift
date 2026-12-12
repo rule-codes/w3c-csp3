@@ -23,8 +23,9 @@ extension W3C.CSP3.Grammar {
         (unit >= 0x41 && unit <= 0x5A) ? unit + 0x20 : unit
     }
 
-    static func lowercased(_ text: some StringProtocol) -> String {
-        String(decoding: text.utf8.map(lowercased), as: UTF8.self)
+    static func lowercased(_ text: String) -> String {
+        guard text.utf8.contains(where: { $0 >= 0x41 && $0 <= 0x5A }) else { return text }
+        return String(decoding: text.utf8.map(lowercased), as: UTF8.self)
     }
 
     static func isValueCharacter(_ unit: UInt8) -> Bool {
@@ -47,23 +48,20 @@ extension W3C.CSP3.Grammar {
     }
 
     static func isBase64Value(_ text: some StringProtocol) -> Bool {
-        let units = Array(text.utf8)
-        var end = units.count
+        var units = Substring(text).utf8[...]
         var padding = 0
-        while end > 0, units[end - 1] == 0x3D, padding < 2 {
-            end -= 1
+        while units.last == 0x3D, padding < 2 {
+            units = units.dropLast()
             padding += 1
         }
-        guard end > 0 else { return false }
-        return units[0..<end].allSatisfy { unit in
+        guard !units.isEmpty else { return false }
+        return units.allSatisfy { unit in
             isAlpha(unit) || isDigit(unit) || unit == 0x2B || unit == 0x2F || unit == 0x2D || unit == 0x5F
         }
     }
 
     static func hasPrefixIgnoringCase(_ text: some StringProtocol, _ prefix: String) -> Bool {
-        let units = Array(text.utf8)
-        let prefixUnits = Array(prefix.utf8)
-        guard units.count >= prefixUnits.count else { return false }
-        return zip(units, prefixUnits).allSatisfy { lowercased($0) == lowercased($1) }
+        guard text.utf8.count >= prefix.utf8.count else { return false }
+        return zip(text.utf8, prefix.utf8).allSatisfy { lowercased($0) == lowercased($1) }
     }
 }

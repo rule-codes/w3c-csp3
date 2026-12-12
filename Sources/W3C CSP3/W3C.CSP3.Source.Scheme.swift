@@ -3,7 +3,7 @@ extension W3C.CSP3.Source {
         public let name: String
 
         public init(_ name: String) throws(W3C.CSP3.Source.Error) {
-            let units = Array(name.utf8)
+            let units = name.utf8
             guard let first = units.first, W3C.CSP3.Grammar.isAlpha(first),
                 units.allSatisfy({
                     W3C.CSP3.Grammar.isAlpha($0) || W3C.CSP3.Grammar.isDigit($0)

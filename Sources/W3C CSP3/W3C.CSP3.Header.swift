@@ -3,7 +3,8 @@ extension W3C.CSP3 {
         public let policies: [Policy]
 
         public init(_ policies: [Policy]) {
-            self.policies = policies.filter { !$0.directives.isEmpty }
+            self.policies =
+                policies.contains { $0.directives.isEmpty } ? policies.filter { !$0.directives.isEmpty } : policies
         }
 
         public init(_ policies: Policy...) {
@@ -19,7 +20,12 @@ extension W3C.CSP3.Header {
 
 extension W3C.CSP3.Header {
     public var value: String {
-        policies.map(\.serialized).joined(separator: ", ")
+        var result = ""
+        for (index, policy) in policies.enumerated() {
+            if index > 0 { result += ", " }
+            policy.write(into: &result)
+        }
+        return result
     }
 
     public init(parsing value: some StringProtocol) {

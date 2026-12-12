@@ -58,13 +58,19 @@ extension W3C.CSP3.Source.Host.Pattern {
     }
 
     static func isHostName(_ text: String) -> Bool {
-        var labels = text.split(separator: ".", omittingEmptySubsequences: false)
-        if labels.count > 1, labels.last?.isEmpty == true { labels.removeLast() }
-        return labels.allSatisfy { label in
-            !label.isEmpty
-                && label.utf8.allSatisfy {
-                    W3C.CSP3.Grammar.isAlpha($0) || W3C.CSP3.Grammar.isDigit($0) || $0 == 0x2D
+        var units = text.utf8[...]
+        if units.count > 1, units.last == 0x2E { units = units.dropLast() }
+        var previous: UInt8 = 0x2E
+        for unit in units {
+            if unit == 0x2E {
+                guard previous != 0x2E else { return false }
+            } else {
+                guard W3C.CSP3.Grammar.isAlpha(unit) || W3C.CSP3.Grammar.isDigit(unit) || unit == 0x2D else {
+                    return false
                 }
+            }
+            previous = unit
         }
+        return previous != 0x2E
     }
 }

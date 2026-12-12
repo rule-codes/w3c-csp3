@@ -3,7 +3,15 @@ extension W3C.CSP3 {
         public private(set) var directives: [Directive]
 
         public init(_ directives: [Directive]) {
+            let distinct = directives.indices.allSatisfy { index in
+                !directives[..<index].contains { $0.name == directives[index].name }
+            }
+            guard !distinct else {
+                self.directives = directives
+                return
+            }
             self.directives = []
+            self.directives.reserveCapacity(directives.count)
             for directive in directives where self[directive.name] == nil {
                 self.directives.append(directive)
             }
@@ -35,7 +43,16 @@ extension W3C.CSP3.Policy {
 
 extension W3C.CSP3.Policy {
     public var serialized: String {
-        directives.map(\.serialized).joined(separator: "; ")
+        var result = ""
+        write(into: &result)
+        return result
+    }
+
+    func write(into result: inout String) {
+        for (index, directive) in directives.enumerated() {
+            if index > 0 { result += "; " }
+            directive.write(into: &result)
+        }
     }
 
     public init(parsing serialized: some StringProtocol) {

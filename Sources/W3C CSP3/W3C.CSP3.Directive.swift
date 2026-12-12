@@ -35,7 +35,17 @@ extension W3C.CSP3.Directive {
     }
 
     public var serialized: String {
-        ([name.description] + value).joined(separator: " ")
+        var result = ""
+        write(into: &result)
+        return result
+    }
+
+    func write(into result: inout String) {
+        result += name.description
+        for token in value {
+            result += " "
+            result += token
+        }
     }
 }
 
